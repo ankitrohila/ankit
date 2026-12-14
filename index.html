@@ -1444,11 +1444,56 @@
                   </p>
                 </div>
               </div>
+              <!-- MCline Studios - NOW (red layer mirror) -->
+              <div class="heading-mask heading-mask__now">
+                  <div class="heading-mask_el container_content heading-mask_el__deep">
+                    <div class="row">
+                      <div class="col-sm-2 offset-lg-2 offset-sm-1 col-3">
+                        <div class="simple-masking"><div class="simple-masking_el"><span class="h3 mb-1 text-dark">NOW</span></div></div>
+                      </div>
+                      <div class="col-lg-4 col-sm-5 col-9">
+                        <div class="simple-masking_el">
+                          <h4 class="h3 mb-1 text-dark">Building in-house systems</h4>
+                          <p class="mb-0 desc font-400 text-dark">Lead Full Stack Developer at MCline Studios — CRM for BDE team, HRMS portal, and client websites with React, Next.js, Node.js, PHP</p>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 col-sm-3 col-12 project-buttons-col">
+                        <div class="project-buttons">
+                          <a href="https://mclinestudios.com" target="_blank" class="project-btn project-btn--dark js-cursor-contract">MCline Studios<span class="project-btn-hover">View</span></a>
+                          <a href="https://usdraftinginc.com" target="_blank" class="project-btn project-btn--dark js-cursor-contract">US Drafting Inc<span class="project-btn-hover">View</span></a>
+                          <a href="https://github.com/ankitrohila" target="_blank" class="project-btn project-btn--dark js-cursor-contract">CRM — BDE Team<span class="project-btn-hover">Code</span></a>
+                          <a href="https://github.com/ankitrohila" target="_blank" class="project-btn project-btn--dark js-cursor-contract">HRMS Portal<span class="project-btn-hover">Code</span></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="heading-mask_el container_content heading-mask_el__masking">
+                    <div class="row">
+                      <div class="col-sm-2 offset-lg-2 offset-sm-1 col-3">
+                        <div class="simple-masking"><div class="simple-masking_el"><span class="h3 mb-1 text-dark">NOW</span></div></div>
+                      </div>
+                      <div class="col-lg-4 col-sm-5 col-9">
+                        <div class="simple-masking_el">
+                          <h4 class="h3 mb-1 text-dark">Building in-house systems</h4>
+                          <p class="mb-0 desc font-400 text-dark">Lead Full Stack Developer at MCline Studios — CRM for BDE team, HRMS portal, and client websites with React, Next.js, Node.js, PHP</p>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 col-sm-3 col-12 project-buttons-col">
+                        <div class="project-buttons">
+                          <a href="https://mclinestudios.com" target="_blank" class="project-btn project-btn--dark js-cursor-contract">MCline Studios<span class="project-btn-hover">View</span></a>
+                          <a href="https://usdraftinginc.com" target="_blank" class="project-btn project-btn--dark js-cursor-contract">US Drafting Inc<span class="project-btn-hover">View</span></a>
+                          <a href="https://github.com/ankitrohila" target="_blank" class="project-btn project-btn--dark js-cursor-contract">CRM — BDE Team<span class="project-btn-hover">Code</span></a>
+                          <a href="https://github.com/ankitrohila" target="_blank" class="project-btn project-btn--dark js-cursor-contract">HRMS Portal<span class="project-btn-hover">Code</span></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </div>
               <div class="heading-mask heading-mask__now">
                 <div class="heading-mask_el container_content heading-mask_el__deep">
                   <div class="row">
                     <div class="col-sm-2 offset-lg-2 offset-sm-1 col-3">
-                      <div class="simple-masking"><div class="simple-masking_el"><span class="h3 mb-1 text-dark">NOW</span></div></div>
+                      <div class="simple-masking"><div class="simple-masking_el"><span class="h3 mb-1 text-dark">2026</span></div></div>
                     </div>
                     <div class="col-lg-4 col-sm-5 col-9">
                       <div class="simple-masking_el">
@@ -1473,7 +1518,7 @@
                 <div class="heading-mask_el container_content heading-mask_el__masking">
                   <div class="row">
                     <div class="col-sm-2 offset-lg-2 offset-sm-1 col-3">
-                      <div class="simple-masking"><div class="simple-masking_el"><span class="h3 mb-1 text-dark">NOW</span></div></div>
+                      <div class="simple-masking"><div class="simple-masking_el"><span class="h3 mb-1 text-dark">2026</span></div></div>
                     </div>
                     <div class="col-lg-4 col-sm-5 col-9">
                       <div class="simple-masking_el">
@@ -2073,5 +2118,44 @@
     <button class="scroll-top-btn js-cursor-contract" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
+    <script>
+      // Keep the red hover layer aligned with the main page: each red section
+      // gets exactly the height of its counterpart on the main page, so the
+      // text under the circle sits on top of the real text even when the copy
+      // in the two layers wraps to a different number of lines.
+      (function () {
+        var pairs = [".hero", ".work_experience", ".work_history", ".client_info", ".client_list", ".video", ".contact"];
+        function init() {
+          var dark = document.querySelector(".layer__dark");
+          var red = document.querySelector(".layer__red");
+          if (!dark || !red) return;
+          var map = [];
+          pairs.forEach(function (sel) {
+            var a = dark.querySelector(sel), b = red.querySelector(sel);
+            if (a && b) map.push([a, b]);
+          });
+          function sync() {
+            map.forEach(function (p) {
+              var h = p[0].getBoundingClientRect().height + "px";
+              if (p[1].style.height !== h) {
+                p[1].style.height = h;
+                p[1].style.minHeight = h;
+                p[1].style.maxHeight = h;
+              }
+            });
+          }
+          sync();
+          if (window.ResizeObserver) {
+            var ro = new ResizeObserver(sync);
+            map.forEach(function (p) { ro.observe(p[0]); });
+          }
+          window.addEventListener("load", sync);
+          window.addEventListener("resize", sync);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+        else init();
+      })();
+    </script>
   </body>
 </html>
